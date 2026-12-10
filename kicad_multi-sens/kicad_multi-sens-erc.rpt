@@ -1,0 +1,41 @@
+ERC report (2026-09-03T12:56:56, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[pin_to_pin]: Les pins de type Bidirectionnel et Power output sont connectées
+    ; warning
+    @(41.91 mm, 138.43 mm): Symbol U2 Pin BW [Bidirectionnel, Ligne]
+    @(201.93 mm, 33.02 mm): Symbol #FLG04 Pin 1 [Power output, Ligne]
+[pin_to_pin]: Les pins de type Bidirectionnel et Power output sont connectées
+    ; warning
+    @(41.91 mm, 153.67 mm): Symbol U2 Pin -VS [Bidirectionnel, Ligne]
+    @(201.93 mm, 33.02 mm): Symbol #FLG04 Pin 1 [Power output, Ligne]
+[footprint_link_issues]: La configuration actuelle n'inclut pas la librairie d'empreintes 'AD8237ARMZ'
+    ; warning
+    @(59.69 mm, 146.05 mm): Symbole U2 [AD8237ARMZ]
+[lib_symbol_issues]: La librairie de symboles 'AD8237ARMZ' n'a pas été trouvée à '/usr/share/kicad/symbols//AD8237ARMZ.kicad_sym'
+    ; warning
+    @(59.69 mm, 146.05 mm): Symbole U2 [AD8237ARMZ]
+[pin_to_pin]: Les pins de type Bidirectionnel et Power output sont connectées
+    ; warning
+    @(77.47 mm, 153.67 mm): Symbol U2 Pin +VS [Bidirectionnel, Ligne]
+    @(187.96 mm, 36.83 mm): Symbol #FLG03 Pin 1 [Power output, Ligne]
+[multiple_net_names]: ADS_SDA et RTC_SDA sont attachés aux mêmes éléments.  ADS_SDA a été choisi comme label  en netliste
+    ; warning
+    @(109.22 mm, 38.10 mm): Label 'ADS_SDA'
+    @(109.22 mm, 43.18 mm): Label 'RTC_SDA'
+[multiple_net_names]: ADS_SCL et SHT_SCL sont attachés aux mêmes éléments.  ADS_SCL a été choisi comme label  en netliste
+    ; warning
+    @(109.22 mm, 48.26 mm): Label 'ADS_SCL'
+    @(109.22 mm, 88.90 mm): Label 'SHT_SCL'
+[lib_symbol_issues]: La librairie de symboles 'Seeed_Studio_XIAO_Series' n'a pas été trouvée à '/usr/share/kicad/symbols//Seeed_Studio_XIAO_Series.kicad_sym'
+    ; warning
+    @(132.08 mm, 24.13 mm): Symbole U4 [XIAO-ESP32-S3-DIP]
+
+ ** ERC messages: 8  Errors 0  Warnings 8
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

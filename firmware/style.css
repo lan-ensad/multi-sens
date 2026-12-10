@@ -1,0 +1,485 @@
+/* multi-sens — feuille de style du portail embarqué
+ *
+ * Reprise de l'identité visuelle de lan.ensad.fr : mêmes variables de thème,
+ * même accent, même barre de navigation sombre, même typographie.
+ * Aucune dépendance externe : le portail captif est sans accès Internet,
+ * donc ni CDN, ni police distante, ni Font Awesome — les icônes passent
+ * par des caractères Unicode.
+ */
+
+* { box-sizing: border-box; }
+
+/* ============================================================
+   Variables de thème (identiques à lan.ensad.fr/styles.css)
+   ============================================================ */
+
+:root {
+    --bg-body: #f5f5f5;
+    --bg-card: #ffffff;
+    --bg-nav: #333333;
+
+    --text-primary: #333333;
+    --text-secondary: #555555;
+    --text-muted: #666666;
+    --text-nav: #aaaaaa;
+
+    --border: #dddddd;
+    --border-light: #eeeeee;
+
+    --accent: #4a90d9;
+    --accent-dark: #3a7bc8;
+
+    --shadow: rgba(0, 0, 0, 0.1);
+
+    --enreg: #c9302c;          /* propre au projet : enregistrement en cours */
+}
+
+[data-theme="dark"] {
+    --bg-body: #1a1a2e;
+    --bg-card: #2a2a44;
+    --bg-nav: #16162b;
+
+    --text-primary: #e0e0e0;
+    --text-secondary: #bbbbbb;
+    --text-muted: #999999;
+    --text-nav: #777777;
+
+    --border: #3a3a55;
+    --border-light: #2e2e4a;
+
+    --accent: #4a90d9;
+    --accent-dark: #3a7bc8;
+
+    --shadow: rgba(0, 0, 0, 0.3);
+
+    --enreg: #e05a56;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-body);
+    color: var(--text-primary);
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+
+.nav-principale {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    background: var(--bg-nav);
+    padding: 0 20px;
+    min-height: 40px;
+    align-items: center;
+}
+
+.nav-lien {
+    color: var(--text-nav);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 16px;
+    transition: 0.15s;
+}
+
+.nav-lien:hover { color: #fff; }
+
+.nav-lien.actif {
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-spacer { flex: 1; }
+
+.theme-toggle {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 10px;
+    transition: 0.15s;
+    line-height: 1;
+    margin-left: 8px;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+
+.section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.section h1 {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 0.25rem;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 2rem;
+}
+
+/* ============================================================
+   Cartes de mesure
+   ============================================================ */
+
+.carte {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+.carte h2 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
+}
+
+.mesures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.mesure {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mesure .valeur {
+    font-family: 'Courier New', monospace;
+    font-size: 1.6rem;
+    color: var(--accent);
+    line-height: 1.1;
+}
+
+.mesure .unite {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.mesure .libelle {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   Lignes clé / valeur
+   ============================================================ */
+
+.lignes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.ligne {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.ligne:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ligne .cle { color: var(--text-secondary); }
+
+/* Horloge non réglée : la date affichée est celle d'un compteur reparti
+   de 2000-01-01. L'alerte la signale sans masquer la valeur. */
+.ligne .cle.alerte {
+    color: var(--enreg);
+    font-weight: 600;
+}
+
+a.cle {
+    font-family: 'Courier New', monospace;
+    color: var(--accent);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a.cle:hover { text-decoration: underline; }
+
+.ligne .val {
+    font-family: 'Courier New', monospace;
+    color: var(--text-primary);
+}
+
+/* ============================================================
+   Réglages
+   ============================================================ */
+
+.reglage + .reglage { margin-top: 14px; }
+
+.reglage label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+/* Bornes rappelées dans le libellé : une valeur hors intervalle est écrêtée
+   par la carte, autant l'annoncer avant la saisie. */
+.reglage label .plage {
+    color: var(--text-muted);
+    font-family: 'Courier New', monospace;
+}
+
+.reglage .champ {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.reglage input[type="number"],
+.reglage input[type="datetime-local"],
+.reglage input[type="text"],
+.reglage input[type="password"] {
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    width: 90px;
+    padding: 7px 10px;
+    color: var(--text-primary);
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Le champ de date porte jour, mois, année et heure : la largeur des champs
+   numériques ne suffit pas. */
+.reglage input[type="datetime-local"] { width: auto; }
+
+/* Nom de réseau et mot de passe : longueur imprévisible, les deux champs se
+   partagent la ligne et repassent l'un sous l'autre sur un écran étroit. */
+.reglage input[type="text"],
+.reglage input[type="password"] {
+    width: auto;
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+.reglage label.case {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 8px;
+    cursor: pointer;
+}
+
+.reglage label.case input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.reglage .lignes { margin-bottom: 4px; }
+
+.reglage input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.reglage .suffixe {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 4px;
+}
+
+.reglage button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.reglage button:hover { background: var(--accent-dark); }
+
+.aide {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 10px 0 0;
+}
+
+/* ============================================================
+   État
+   ============================================================ */
+
+.etat {
+    margin: 0 0 20px;
+}
+
+/* Ligne d'état : l'indicateur à gauche dit ce qui a lieu, le bouton à droite
+   dit ce qu'un appui déclencherait. Les confondre en un seul objet laissait
+   lire « Enregistrement » tantôt comme un constat, tantôt comme une commande. */
+.etat-ligne {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Indicateur : constat, jamais cliquable. La couleur et la pulsation
+   n'appartiennent qu'à lui — un seul objet coloré à la fois sur la ligne. */
+.indicateur {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.indicateur[data-etat="enregistrement"] {
+    color: #fff;
+    background: var(--enreg);
+    border-color: var(--enreg);
+}
+
+.indicateur[data-etat="injoignable"],
+.indicateur[data-etat="transition"] {
+    color: var(--text-muted);
+}
+
+/* Bouton d'action : porte le verbe, reste sobre pour que la couleur de la
+   ligne garde un seul sens — celui de l'état. */
+.bascule,
+.secondaire {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.bascule:hover,
+.secondaire:hover { border-color: var(--accent); }
+
+.secondaire {
+    margin-top: 12px;
+}
+
+.secondaire[disabled] {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+/* Arrêter est l'action qui interrompt une campagne : son verbe prend la
+   couleur de l'enregistrement, sans en prendre le fond — la distinction avec
+   l'indicateur reste lisible d'un coup d'œil. */
+.bascule[data-action="arreter"] {
+    color: var(--enreg);
+    border-color: var(--enreg);
+}
+
+.bascule[data-action="arreter"]:hover {
+    color: #fff;
+    background: var(--enreg);
+}
+
+.bascule[disabled] {
+    color: var(--text-muted);
+    border-color: var(--border);
+    background: var(--bg-card);
+    cursor: default;
+}
+
+#fichiers:empty { display: none; }
+
+.etat .aide {
+    margin-top: 8px;
+    min-height: 1em;
+}
+
+.pastille {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+}
+
+/* Pulsation lente : signale sans clignotement agressif que des lignes
+   partent effectivement sur la carte. */
+.indicateur[data-etat="enregistrement"] .pastille {
+    background: #fff;
+    animation: battement 2s ease-in-out infinite;
+}
+
+@keyframes battement {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+}
+
+/* ============================================================
+   Pied de page
+   ============================================================ */
+
+footer {
+    background: var(--bg-nav);
+    text-align: center;
+    padding: 16px 20px;
+    color: var(--text-nav);
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+footer a {
+    color: var(--text-nav);
+    text-decoration: none;
+}
+
+footer a:hover { color: #fff; }

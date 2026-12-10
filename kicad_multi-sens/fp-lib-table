@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "adafruit") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/adafruit.pretty") (options "") (descr ""))
+	(lib (name "AD8237ARMZ") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/AD8237ARMZ.pretty") (options "") (descr ""))
+)

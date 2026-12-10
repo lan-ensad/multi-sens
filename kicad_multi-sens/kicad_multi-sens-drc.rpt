@@ -1,0 +1,142 @@
+** Drc report for kicad_multi-sens.kicad_pcb **
+** Created on 2026-09-03T12:56:58 **
+** Report includes: Errors, Warnings **
+
+** Found 36 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(165.0375 mm, 75.4500 mm): Champ référence de R2
+    @(165.8646 mm, 75.7650 mm): Segment de R4 sur F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 64.6600 mm): Pad 9 [unconnected-(U4-GPIO7_A8_D8_SCK-Pad9)_1] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 62.1200 mm): Pad 10 [unconnected-(U4-GPIO8_A9_D9_MISO-Pad10)_1] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 51.9600 mm): Pad 14 [VBUS] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 67.2000 mm): Pad 8 [unconnected-(U4-GPIO44_D7_RX-Pad8)] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 59.5800 mm): Pad 11 [unconnected-(U4-GPIO9_A10_D10_MOSI-Pad11)] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 57.0400 mm): Pad 12 [+3V3] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2100 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(167.7750 mm, 54.5000 mm): Pad 13 [GND] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(165.0375 mm, 75.4500 mm): Champ référence de R2
+    @(164.6375 mm, 76.5000 mm): Pad 2 [Net-(C1-Pad1)] de R4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 62.1200 mm): Pad 5 [/ADS_SDA] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 59.5800 mm): Pad 4 [unconnected-(U4-GPIO4_A3_D3-Pad4)_1] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 64.6600 mm): Pad 6 [/ADS_SCL] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 67.2000 mm): Pad 7 [unconnected-(U4-GPIO43_D6_TX-Pad7)] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 51.9600 mm): Pad 1 [unconnected-(U4-GPIO1_A0_D0-Pad1)] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 54.5000 mm): Pad 2 [unconnected-(U4-GPIO2_A1_D1-Pad2)_1] de U4 sur F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.4300 mm, 68.0890 mm): Segment de U4 sur F.Silkscreen
+    @(150.8650 mm, 57.0400 mm): Pad 3 [unconnected-(U4-GPIO3_A2_D2-Pad3)_1] de U4 sur F.Cu
+[text_height]: Hauteur de texte hors de plage (configuration des contraintes du PCB hauteur de texte sur sérigraphie hauteur min 0,8000 mm; réel 0,6350 mm)
+    Rule: configuration des contraintes du PCB hauteur de texte sur sérigraphie; warning
+    @(159.9400 mm, 51.9600 mm): Champ référence de U4
+[text_height]: Hauteur de texte hors de plage (configuration des contraintes du PCB hauteur de texte sur sérigraphie hauteur min 0,8000 mm; réel 0,6400 mm)
+    Rule: configuration des contraintes du PCB hauteur de texte sur sérigraphie; warning
+    @(160.2875 mm, 77.9754 mm): Champ référence de U2
+[lib_footprint_mismatch]: L’empreinte 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' ne correspond pas à la copie en librairie 'Capacitor_SMD'
+    Local override; warning
+    @(147.4000 mm, 77.3500 mm): Empreinte C2
+[lib_footprint_mismatch]: L’empreinte 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' ne correspond pas à la copie en librairie 'Capacitor_SMD'
+    Local override; warning
+    @(137.8625 mm, 60.7000 mm): Empreinte C3
+[lib_footprint_mismatch]: L’empreinte 'TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal' ne correspond pas à la copie en librairie 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(176.8000 mm, 81.8800 mm): Empreinte J3
+[lib_footprint_mismatch]: L’empreinte 'SOT-23-5' ne correspond pas à la copie en librairie 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(159.5625 mm, 82.1500 mm): Empreinte U5
+[lib_footprint_mismatch]: L’empreinte 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' ne correspond pas à la copie en librairie 'Resistor_SMD'
+    Local override; warning
+    @(155.9375 mm, 75.8000 mm): Empreinte R9
+[lib_footprint_mismatch]: L’empreinte 'TerminalBlock_Phoenix_MKDS-3-4-5.08_1x04_P5.08mm_Horizontal' ne correspond pas à la copie en librairie 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(176.8675 mm, 68.7200 mm): Empreinte J1
+[lib_footprint_mismatch]: L’empreinte 'TSSOP-10_3x3mm_P0.5mm' ne correspond pas à la copie en librairie 'Package_SO'
+    Local override; warning
+    @(150.4000 mm, 77.5000 mm): Empreinte U1
+[lib_footprint_mismatch]: L’empreinte 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' ne correspond pas à la copie en librairie 'Resistor_SMD'
+    Local override; warning
+    @(150.3000 mm, 71.3000 mm): Empreinte R11
+[lib_footprint_mismatch]: L’empreinte 'XIAO-ESP32-S3-DIP' ne correspond pas à la copie en librairie 'xiao'
+    Local override; warning
+    @(159.3200 mm, 59.5800 mm): Empreinte U4
+[lib_footprint_mismatch]: L’empreinte 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' ne correspond pas à la copie en librairie 'Resistor_SMD'
+    Local override; warning
+    @(165.6375 mm, 76.5000 mm): Empreinte R4
+[lib_footprint_mismatch]: L’empreinte 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' ne correspond pas à la copie en librairie 'Capacitor_SMD'
+    Local override; warning
+    @(163.5000 mm, 81.7375 mm): Empreinte C4
+[lib_footprint_issues]: La librairie d'empreinte 'AD8237ARMZ' n’est pas activée dans la configuration actuelle
+    Local override; warning
+    @(160.2875 mm, 77.9754 mm): Empreinte U2
+[lib_footprint_mismatch]: L’empreinte 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' ne correspond pas à la copie en librairie 'Resistor_SMD'
+    Local override; warning
+    @(155.9375 mm, 79.7000 mm): Empreinte R8
+[lib_footprint_mismatch]: L’empreinte 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' ne correspond pas à la copie en librairie 'Resistor_SMD'
+    Local override; warning
+    @(165.6375 mm, 78.5000 mm): Empreinte R3
+[lib_footprint_mismatch]: L’empreinte 'R_0805_2012Metric_Pad1.20x1.40mm_HandSolder' ne correspond pas à la copie en librairie 'Resistor_SMD'
+    Local override; warning
+    @(150.3000 mm, 73.3000 mm): Empreinte R10
+[lib_footprint_mismatch]: L’empreinte 'TerminalBlock_Phoenix_MKDS-3-3-5.08_1x03_P5.08mm_Horizontal' ne correspond pas à la copie en librairie 'TerminalBlock_Phoenix'
+    Local override; warning
+    @(176.9000 mm, 46.7000 mm): Empreinte J4
+[lib_footprint_mismatch]: L’empreinte 'C_0805_2012Metric_Pad1.18x1.45mm_HandSolder' ne correspond pas à la copie en librairie 'Capacitor_SMD'
+    Local override; warning
+    @(160.2000 mm, 75.1000 mm): Empreinte C1
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(150.4000 mm, 76.2250 mm): Piste [+3V3] sur F.Cu, long. 0.0354 mm
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

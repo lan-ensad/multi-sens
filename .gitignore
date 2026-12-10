@@ -1,0 +1,38 @@
+# --- Contenu privé, conservé hors dépôt --------------------------------------
+# Devis fournisseurs : coordonnées personnelles et prix négociés.
+devis/
+# Images flash et copies de la carte : la zone NVS peut contenir des
+# identifiants Wi-Fi.
+sauvegardes/
+# Article de tiers (Kamara et al., IBPSA France 2026) : cité dans le README.
+Article_IPBSA2026_JK.pdf
+# Mesures d'essai et notes de travail.
+test_capture/
+2026-12-02note.md
+# Doublon HTML de RESUME-ACHATS.md.
+RESUME-ACHATS.html
+
+# --- KiCad --------------------------------------------------------------------
+*-backups/
+.history/
+*.kicad_prl
+fp-info-cache
+*.lck
+\#auto_saved_files#
+_autosave-*
+~*.lck
+
+# --- Blender ------------------------------------------------------------------
+*.blend1
+*.blend2
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.mpy
+
+# --- Éditeurs et système ------------------------------------------------------
+*.code-workspace
+.DS_Store
+Thumbs.db
+*~

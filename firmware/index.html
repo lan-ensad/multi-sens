@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>multi-sens &mdash; portail</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="nav-principale">
+    <a href="/" class="nav-lien actif">multi-sens</a>
+    <span class="nav-spacer"></span>
+    <button class="theme-toggle" id="themeToggle" title="Basculer le th&egrave;me"></button>
+</nav>
+
+<section class="section">
+
+    <h1>Station de mesure</h1>
+    <p class="subtitle">Flux radiatif, temp&eacute;rature, humidit&eacute; &mdash; relev&eacute;s en continu</p>
+
+    <div class="etat">
+        <div class="etat-ligne">
+            <span class="indicateur" id="indicateur" role="status" aria-live="polite">
+                <span class="pastille" id="pastille"></span>
+                <span id="etat">Connexion&hellip;</span>
+            </span>
+            <button class="bascule" id="journal" type="button" data-action="enregistrer">
+                <span id="libelleJournal">Enregistrer</span>
+            </button>
+        </div>
+        <p class="aide" id="aideJournal">&nbsp;</p>
+    </div>
+
+    <div class="carte">
+        <h2>Mesures</h2>
+        <div class="mesures">
+            <div class="mesure">
+                <span class="valeur"><span id="wm2">{{wm2}}</span><span class="unite"> W/m&sup2;</span></span>
+                <span class="libelle">Flux radiatif (Captec)</span>
+            </div>
+            <div class="mesure">
+                <span class="valeur"><span id="temp">{{t}}</span><span class="unite"> &deg;C</span></span>
+                <span class="libelle">Temp&eacute;rature (SHT40)</span>
+            </div>
+            <div class="mesure">
+                <span class="valeur"><span id="hum">{{h}}</span><span class="unite"> %HR</span></span>
+                <span class="libelle">Humidit&eacute; relative (SHT40)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="carte">
+        <h2>R&eacute;glages</h2>
+        <form class="reglage" id="formHz">
+            <label for="hz">Fr&eacute;quence de relev&eacute;
+                <span class="plage">({{plage_hz}} Hz)</span></label>
+            <div class="champ">
+                <input type="number" id="hz" name="hz" value="{{hz}}"
+                       min="0.00028" max="10" step="any" inputmode="decimal">
+                <span class="suffixe">Hz</span>
+                <button type="submit">Appliquer</button>
+            </div>
+        </form>
+        <form class="reglage" id="formS">
+            <label for="s">P&eacute;riode en secondes enti&egrave;res
+                <span class="plage">({{plage_s}} s)</span></label>
+            <div class="champ">
+                <input type="number" id="s" name="s" value="{{s}}"
+                       min="1" max="3600" step="1" inputmode="numeric"
+                       placeholder="&lt; 1 s">
+                <span class="suffixe">s</span>
+                <button type="submit">Appliquer</button>
+            </div>
+        </form>
+        <form class="reglage" id="formMin">
+            <label for="min">P&eacute;riode en minutes
+                <span class="plage">({{plage_min}} min)</span></label>
+            <div class="champ">
+                <input type="number" id="min" name="min" value="{{min}}"
+                       min="0.0017" max="60" step="any" inputmode="decimal">
+                <span class="suffixe">min</span>
+                <button type="submit">Appliquer</button>
+            </div>
+        </form>
+        <p class="aide" id="aideHz">Trois &eacute;critures d'un m&ecirc;me r&eacute;glage, de 0,1 s &agrave; 1 h &mdash; conserv&eacute; au red&eacute;marrage.</p>
+
+        <div class="reglage">
+            <label>Date et heure de la carte</label>
+            <div class="lignes">
+                <div class="ligne">
+                    <span class="cle {{alerte}}" id="sourceHorloge">{{source_horloge}}</span>
+                    <span class="val" id="horloge">&mdash;</span>
+                </div>
+            </div>
+            <label class="case">
+                <input type="checkbox" id="regler">
+                R&eacute;gler la date et l'heure &agrave; la main
+            </label>
+            <div class="champ" id="champHorloge" hidden>
+                <input type="datetime-local" id="iso" step="1">
+                <button type="button" id="appliquerHorloge">Appliquer</button>
+            </div>
+            <p class="aide" id="aideHorloge">&Agrave; renseigner en cas de panne de l'horloge sauvegard&eacute;e.</p>
+        </div>
+    </div>
+
+    <div class="carte">
+        <h2>R&eacute;seau</h2>
+        <div class="lignes">
+            <div class="ligne">
+                <span class="cle">Mode</span>
+                <span class="val" id="reseauMode">{{reseau_mode}}</span>
+            </div>
+            <div class="ligne">
+                <span class="cle">Adresse</span>
+                <span class="val" id="reseauIp">{{reseau_ip}}</span>
+            </div>
+            <div class="ligne">
+                <span class="cle">Signal re&ccedil;u</span>
+                <span class="val" id="reseauRssi">{{reseau_rssi}}</span>
+            </div>
+        </div>
+        <form class="reglage" id="formReseau">
+            <label for="ssid">Rejoindre un r&eacute;seau Wi-Fi existant</label>
+            <div class="champ">
+                <input type="text" id="ssid" name="ssid" list="reseauxVus"
+                       placeholder="Nom du r&eacute;seau" autocomplete="off"
+                       autocapitalize="off" spellcheck="false">
+                <input type="password" id="mdp" name="mdp"
+                       placeholder="Mot de passe" autocomplete="off">
+                <button type="submit">Connecter</button>
+            </div>
+            <datalist id="reseauxVus"></datalist>
+        </form>
+        <p class="aide" id="aideReseau">La carte quitte alors son propre r&eacute;seau. Un
+        r&eacute;seau injoignable la ram&egrave;ne au point d'acc&egrave;s au bout de 30&nbsp;s.</p>
+        <div class="champ">
+            <button class="secondaire" id="scanner" type="button">Rechercher les r&eacute;seaux</button>
+            <button class="secondaire" id="oublier" type="button">Revenir au point d'acc&egrave;s</button>
+        </div>
+    </div>
+
+    <div class="carte">
+        <h2>Journaux</h2>
+        <div class="lignes" id="fichiers"></div>
+        <p class="aide" id="aideFichiers">Lecture de la carte&hellip;</p>
+        <button class="secondaire" id="actualiser" type="button">Actualiser</button>
+    </div>
+
+    <div class="carte">
+        <h2>Carte</h2>
+        <div class="lignes">
+            <div class="ligne"><span class="cle">Temps depuis le d&eacute;marrage</span><span class="val" id="uptime">{{uptime}} s</span></div>
+            <div class="ligne"><span class="cle">Cadence d'acquisition</span><span class="val" id="cadence">{{hz}} Hz</span></div>
+            <div class="ligne"><span class="cle">P&eacute;riode</span><span class="val" id="periode">{{s}} s</span></div>
+            <div class="ligne"><span class="cle">Lectures en &eacute;chec</span><span class="val" id="erreurs">0</span></div>
+            <div class="ligne"><span class="cle">R&eacute;seau</span><span class="val" id="reseauResume">{{reseau_mode}}</span></div>
+            <div class="ligne"><span class="cle">Adresse</span><span class="val" id="reseauAdresse">{{reseau_ip}}</span></div>
+            <div class="ligne"><span class="cle">Contr&ocirc;leur</span><span class="val">XIAO ESP32S3</span></div>
+            <div class="ligne"><span class="cle">Dernier d&eacute;marrage</span><span class="val" id="redemarrage">{{redemarrage}}</span></div>
+            <div class="ligne"><span class="cle">Erreurs rattrap&eacute;es</span><span class="val" id="erreursRattrapees">{{erreurs_rattrapees}}</span></div>
+            <div class="ligne"><span class="cle">Incidents r&eacute;seau</span><span class="val" id="incidents">{{incidents}}</span></div>
+            <div class="ligne"><span class="cle">M&eacute;moire libre</span><span class="val" id="memoire">{{memoire}}</span></div>
+            <div class="ligne"><span class="cle">&Eacute;v&egrave;nements</span><span class="val"><a href="/evenements.log" target="_blank">evenements.log</a></span></div>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <a href="https://lan.ensad.fr/">lan:~</a> &mdash; ENSAD
+</footer>
+
+<script>
+(function() {
+    var toggle = document.getElementById('themeToggle');
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    else if (matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-theme', 'dark');
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    toggle.textContent = isDark ? '☀️' : '🌙';
+    toggle.addEventListener('click', function() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+})();
+
+(function() {
+    var TIRET = '—';
+    // Origine de la date affichée, telle que la nomme le firmware.
+    var LIBELLE_HORLOGE = {
+        reseau: 'Synchronisée sur le réseau',
+        manuelle: 'Réglée à la main',
+        aucune: '⚠️ Horloge interne, non réglée'
+    };
+    var etat = document.getElementById('etat');
+    var indicateur = document.getElementById('indicateur');
+    var pastille = document.getElementById('pastille');
+    var bascule = document.getElementById('journal');
+    var libelleJournal = document.getElementById('libelleJournal');
+    var aideJournal = document.getElementById('aideJournal');
+    var enregistre = false;
+    var enCours = false;         // bascule en vol : ne pas écraser l'affichage
+
+    // L'indicateur dit ce qui a lieu, le bouton dit ce qu'un appui
+    // déclencherait : deux objets distincts, sur une seule ligne.
+    function poser(nomEtat, texteEtat, action, texteAction) {
+        indicateur.setAttribute('data-etat', nomEtat);
+        etat.textContent = texteEtat;
+        bascule.setAttribute('data-action', action);
+        libelleJournal.textContent = texteAction;
+    }
+
+    function nomCourt(chemin) {
+        return chemin ? chemin.split('/').pop() : '';
+    }
+
+    // L'indicateur porte le mode ; la ligne d'aide porte le diagnostic, les
+    // pannes passant avant le décompte des lignes.
+    function afficher(m) {
+        enregistre = !!m.journal;
+        bascule.disabled = false;
+        poser(enregistre ? 'enregistrement' : 'lecture',
+              enregistre ? 'Enregistrement en cours' : 'Lecture seule',
+              enregistre ? 'arreter' : 'enregistrer',
+              enregistre ? 'Arrêter' : 'Enregistrer');
+        pastille.style.background = '';
+        if (m.journal_erreur) {
+            aideJournal.textContent = 'microSD : ' + m.journal_erreur + '.';
+            pastille.style.background = 'var(--text-muted)';
+        } else if (m.t === null) {
+            aideJournal.textContent = enregistre
+                ? 'SHT40 injoignable : lignes écrites sans température ni humidité.'
+                : 'SHT40 injoignable : aucune mesure à afficher.';
+            pastille.style.background = 'var(--text-muted)';
+        } else if (enregistre) {
+            aideJournal.textContent = nomCourt(m.fichier) + ' — ' + m.lignes
+                + (m.lignes > 1 ? ' lignes écrites.' : ' ligne écrite.')
+                + ' Arrêter avant de retirer la carte.';
+        } else {
+            aideJournal.textContent =
+                'Mesures affichées sans être conservées. Enregistrer les écrit sur la microSD.';
+        }
+    }
+
+    function injoignable() {
+        bascule.disabled = true;
+        poser('injoignable', 'Carte injoignable', 'enregistrer', 'Enregistrer');
+        pastille.style.background = 'var(--text-muted)';
+        aideJournal.textContent = 'Portail sans réponse : vérifier la connexion au réseau de la carte.';
+    }
+
+    // Ouvrir ou refermer le journal, puis reprendre l'état complet auprès du
+    // portail plutôt que de déduire l'affichage de la seule réponse reçue.
+    bascule.addEventListener('click', function() {
+        enCours = true;
+        bascule.disabled = true;
+        // La transition est portée par l'indicateur : le bouton garde son
+        // libellé, pour ne pas donner à lire une action qui n'est plus offerte.
+        indicateur.setAttribute('data-etat', 'transition');
+        etat.textContent = enregistre ? 'Arrêt…' : 'Ouverture…';
+        fetch('/api/journal?actif=' + (enregistre ? '0' : '1'), { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function() { enCours = false; rafraichir(); lister(); })
+            .catch(function() { enCours = false; injoignable(); });
+    });
+
+    var caseRegler = document.getElementById('regler');
+    var blocHorloge = document.getElementById('champHorloge');
+    var champIso = document.getElementById('iso');
+    var aideHorloge = document.getElementById('aideHorloge');
+    var valHorloge = document.getElementById('horloge');
+    var sourceHorloge = document.getElementById('sourceHorloge');
+
+    function isoLocal(instant) {
+        function deux(n) { return (n < 10 ? '0' : '') + n; }
+        return instant.getFullYear() + '-' + deux(instant.getMonth() + 1)
+             + '-' + deux(instant.getDate()) + 'T' + deux(instant.getHours())
+             + ':' + deux(instant.getMinutes()) + ':' + deux(instant.getSeconds());
+    }
+
+    // Cocher la case dévoile le champ, prérempli à l'heure de l'appareil qui
+    // consulte le portail : c'est la seule heure juste dont dispose la carte.
+    caseRegler.addEventListener('change', function() {
+        blocHorloge.hidden = !caseRegler.checked;
+        if (caseRegler.checked) champIso.value = isoLocal(new Date());
+    });
+
+    document.getElementById('appliquerHorloge').addEventListener('click', function() {
+        if (!champIso.value) {
+            aideHorloge.textContent = 'Renseigner une date et une heure.';
+            return;
+        }
+        fetch('/api/horloge?iso=' + encodeURIComponent(champIso.value), { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function(h) {
+                aideHorloge.textContent = h.etat === 'applique'
+                    ? 'Horloge réglée. Le réglage tient jusqu\'à la prochaine coupure, '
+                      + 'l\'horloge de la carte n\'étant pas sauvegardée.'
+                    : 'Date ou heure illisible, horloge inchangée.';
+                caseRegler.checked = false;
+                blocHorloge.hidden = true;
+            })
+            .catch(function() { aideHorloge.textContent = 'Portail sans réponse.'; });
+    });
+
+    var listeFichiers = document.getElementById('fichiers');
+    var aideFichiers = document.getElementById('aideFichiers');
+    var actualiser = document.getElementById('actualiser');
+
+    function humain(octets) {
+        if (octets >= 1e9) return (octets / 1e9).toFixed(2) + ' Go';
+        if (octets >= 1e6) return (octets / 1e6).toFixed(2) + ' Mo';
+        if (octets >= 1e3) return (octets / 1e3).toFixed(1) + ' ko';
+        return octets + ' o';
+    }
+
+    // La carte n'est montée que le temps de la lecture : la liste ne se
+    // rafraîchit donc pas en continu, mais sur demande et après chaque bascule.
+    function lister() {
+        aideFichiers.textContent = 'Lecture de la carte…';
+        actualiser.disabled = true;
+        fetch('/api/fichiers', { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function(inv) {
+                actualiser.disabled = false;
+                listeFichiers.textContent = '';
+                if (inv.erreur) {
+                    aideFichiers.textContent = 'microSD : ' + inv.erreur + '.';
+                    return;
+                }
+                inv.fichiers.forEach(function(f) {
+                    var ligne = document.createElement('div');
+                    ligne.className = 'ligne';
+                    var lien = document.createElement('a');
+                    lien.className = 'cle';
+                    lien.href = '/journaux/' + encodeURIComponent(f.nom);
+                    lien.setAttribute('download', f.nom);
+                    lien.textContent = f.nom;
+                    var taille = document.createElement('span');
+                    taille.className = 'val';
+                    taille.textContent = humain(f.taille)
+                        + (inv.encours && inv.encours.split('/').pop() === f.nom
+                           ? ' — en cours' : '');
+                    ligne.appendChild(lien);
+                    ligne.appendChild(taille);
+                    listeFichiers.appendChild(ligne);
+                });
+                aideFichiers.textContent = inv.fichiers.length
+                    ? inv.fichiers.length + (inv.fichiers.length > 1 ? ' fichiers, ' : ' fichier, ')
+                      + humain(inv.libre) + ' libres sur ' + humain(inv.total)
+                      + '. Appuyer sur un nom pour le télécharger.'
+                    : 'Aucun fichier sur la carte — ' + humain(inv.libre) + ' libres.';
+            })
+            .catch(function() {
+                actualiser.disabled = false;
+                aideFichiers.textContent = 'Portail sans réponse.';
+            });
+    }
+
+    actualiser.addEventListener('click', lister);
+
+    function decrire(hz, periode_s) {
+        if (periode_s >= 60) return parseFloat((periode_s / 60).toFixed(2)) + ' min';
+        if (periode_s >= 1) return periode_s + ' s';
+        return (Math.round(hz * 100) / 100) + ' Hz';
+    }
+
+    // Même écriture que gabarit.format_memoire() côté carte.
+    function memoire(libre, plancher) {
+        if (libre === null || libre === undefined) return TIRET;
+        return Math.round(libre / 1024) + ' ko, plancher ' + Math.round(plancher / 1024) + ' ko';
+    }
+
+    function ecrire(id, valeur, decimales) {
+        document.getElementById(id).textContent =
+            (valeur === null || valeur === undefined) ? TIRET : valeur.toFixed(decimales);
+    }
+
+    function rafraichir() {
+        fetch('/api/mesures', { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function(m) {
+                ecrire('wm2', m.wm2, 1);
+                ecrire('temp', m.t, 2);
+                ecrire('hum', m.h, 1);
+                document.getElementById('uptime').textContent = m.uptime + ' s';
+                document.getElementById('erreurs').textContent = m.erreurs;
+                document.getElementById('redemarrage').textContent = m.sante_cause;
+                document.getElementById('erreursRattrapees').textContent = m.sante_erreurs;
+                document.getElementById('incidents').textContent = m.sante_incidents;
+                document.getElementById('memoire').textContent =
+                    memoire(m.sante_ram_libre, m.sante_plancher);
+                document.getElementById('periode').textContent = m.periode_s + ' s';
+                document.getElementById('cadence').textContent = decrire(m.hz, m.periode_s);
+                valHorloge.textContent = m.horloge.replace('T', ' ').slice(0, 19);
+                sourceHorloge.textContent =
+                    LIBELLE_HORLOGE[m.horloge_source] || LIBELLE_HORLOGE.aucune;
+                sourceHorloge.classList.toggle('alerte', !m.horloge_reglee);
+                ecrireReseau(m.reseau_mode, m.reseau_ssid, m.reseau_ip, m.reseau_rssi);
+                if (!enCours) afficher(m);
+            })
+            .catch(injoignable);
+    }
+
+    // Le rafraîchissement suit la cadence d'acquisition, sans descendre sous
+    // 200 ms ni dépasser 5 s : interroger plus vite ne montrerait rien de neuf.
+    var timer = null;
+    var cadence = null;
+
+    function cadencer(hz) {
+        var periode = Math.min(5000, Math.max(200, Math.round(1000 / hz)));
+        if (periode === cadence) return;
+        cadence = periode;
+        if (timer) clearInterval(timer);
+        timer = setInterval(rafraichir, periode);
+    }
+
+    var champHz = document.getElementById('hz');
+    var champS = document.getElementById('s');
+    var champMin = document.getElementById('min');
+    var aide = document.getElementById('aideHz');
+
+    function arrondir(valeur) {
+        // Quatre décimales suffisent pour une période d'une heure (0,0003 Hz).
+        return parseFloat(valeur.toFixed(4));
+    }
+
+    function appliquer(cle, valeur) {
+        fetch('/api/config?' + cle + '=' + encodeURIComponent(valeur), { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function(c) {
+                champHz.value = arrondir(c.hz);
+                // Aucune valeur entière ne représente une période sous la seconde.
+                champS.value = c.periode_s >= 1 ? Math.round(c.periode_s) : '';
+                champMin.value = parseFloat(c.periode_min.toPrecision(5));
+                document.getElementById('cadence').textContent = decrire(c.hz, c.periode_s);
+                var reglage = arrondir(c.hz) + ' Hz, soit ' + c.periode_s + ' s ('
+                            + parseFloat(c.periode_min.toPrecision(4)) + ' min)';
+                var messages = {
+                    applique: 'Réglage appliqué : ' + reglage + '.',
+                    borne: 'Hors bornes, ramené à ' + reglage + '.',
+                    arrondi: 'Arrondi à la seconde : ' + reglage + '.',
+                    refus: 'Valeur non numérique, réglage inchangé : ' + reglage + '.',
+                    lecture: 'Réglage en cours : ' + reglage + '.'
+                };
+                aide.textContent = messages[c.etat] || messages.lecture;
+                cadencer(c.hz);
+            })
+            .catch(function() { aide.textContent = 'Carte injoignable.'; });
+    }
+
+    document.getElementById('formHz').addEventListener('submit', function(e) {
+        e.preventDefault();
+        appliquer('hz', champHz.value);
+    });
+    document.getElementById('formS').addEventListener('submit', function(e) {
+        e.preventDefault();
+        appliquer('s', champS.value);
+    });
+    document.getElementById('formMin').addEventListener('submit', function(e) {
+        e.preventDefault();
+        appliquer('min', champMin.value);
+    });
+
+    // Réseau : la carte rejoint un réseau existant, ou ouvre le sien à défaut.
+    // L'état suit le rafraîchissement des mesures ; la ligne d'aide, elle, ne
+    // porte que le résultat de la dernière action demandée.
+    var champSsid = document.getElementById('ssid');
+    var champMdp = document.getElementById('mdp');
+    var listeVus = document.getElementById('reseauxVus');
+    var aideReseau = document.getElementById('aideReseau');
+    var boutonScan = document.getElementById('scanner');
+    var boutonOublier = document.getElementById('oublier');
+    var reseauMode = document.getElementById('reseauMode');
+    var reseauIp = document.getElementById('reseauIp');
+    var reseauRssi = document.getElementById('reseauRssi');
+    var reseauResume = document.getElementById('reseauResume');
+    var reseauAdresse = document.getElementById('reseauAdresse');
+
+    function ecrireReseau(mode, ssid, ip, rssi) {
+        var nom = mode === 'sta' ? 'Réseau ' + ssid : 'Point d\'accès multi-sens';
+        reseauMode.textContent = nom;
+        reseauResume.textContent = nom;
+        reseauIp.textContent = ip || TIRET;
+        reseauAdresse.textContent = ip || TIRET;
+        reseauRssi.textContent = (rssi === null || rssi === undefined)
+            ? TIRET : rssi + ' dBm';
+    }
+
+    function messageReseau(r) {
+        if (r.mode === 'sta') {
+            return 'Connectée au réseau ' + r.ssid + ' — portail sur http://' + r.ip
+                 + '/ ou http://multi-sens/.';
+        }
+        if (r.erreur) {
+            return 'Réseau ' + r.enregistre + ' injoignable (' + r.erreur
+                 + ') : point d\'accès de repli. Nouvelle tentative toutes les 5 min, '
+                 + 'tant qu\'aucun appareil n\'est connecté au point d\'accès.';
+        }
+        if (r.enregistre) {
+            return 'Réseau ' + r.enregistre + ' enregistré, non rejoint pour l\'instant.';
+        }
+        return 'Aucun réseau enregistré : la carte ouvre son propre point d\'accès.';
+    }
+
+    function lireReseau() {
+        fetch('/api/reseau', { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function(r) {
+                ecrireReseau(r.mode, r.ssid, r.ip, r.rssi);
+                if (r.enregistre && !champSsid.value) champSsid.value = r.enregistre;
+                aideReseau.textContent = messageReseau(r);
+            })
+            .catch(function() { aideReseau.textContent = 'Portail sans réponse.'; });
+    }
+
+    document.getElementById('formReseau').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var ssid = champSsid.value.trim();
+        if (!ssid) {
+            aideReseau.textContent = 'Renseigner le nom du réseau à rejoindre.';
+            return;
+        }
+        var url = '/api/reseau?ssid=' + encodeURIComponent(ssid);
+        // Mot de passe laissé vide : inchangé pour le réseau déjà enregistré,
+        // réseau ouvert pour un nouveau. La page ne le connaît jamais.
+        if (champMdp.value) url += '&mdp=' + encodeURIComponent(champMdp.value);
+        fetch(url, { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function() {
+                champMdp.value = '';
+                aideReseau.textContent = 'La carte rejoint ' + ssid + '. Ce portail va être'
+                    + ' coupé : se connecter au même réseau, puis ouvrir http://multi-sens/.'
+                    + ' Réseau injoignable : le point d\'accès multi-sens rouvre au bout'
+                    + ' de 30 s.';
+            })
+            .catch(function() { aideReseau.textContent = 'Portail sans réponse.'; });
+    });
+
+    // Le balayage occupe la radio une paire de secondes : depuis le point
+    // d'accès, le portail ne répond pas pendant ce temps.
+    boutonScan.addEventListener('click', function() {
+        boutonScan.disabled = true;
+        aideReseau.textContent = 'Balayage des réseaux…';
+        fetch('/api/reseau?scan=1', { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function(s) {
+                boutonScan.disabled = false;
+                listeVus.textContent = '';
+                if (s.erreur) {
+                    aideReseau.textContent = 'Balayage : ' + s.erreur + '.';
+                    return;
+                }
+                s.reseaux.forEach(function(vu) {
+                    var option = document.createElement('option');
+                    option.value = vu.ssid;
+                    option.textContent = vu.rssi + ' dBm' + (vu.protege ? ' 🔒' : ' ouvert');
+                    listeVus.appendChild(option);
+                });
+                aideReseau.textContent = s.reseaux.length
+                    ? s.reseaux.length + (s.reseaux.length > 1 ? ' réseaux vus' : ' réseau vu')
+                      + ' — dérouler le champ pour en choisir un.'
+                    : 'Aucun réseau visible.';
+            })
+            .catch(function() {
+                boutonScan.disabled = false;
+                aideReseau.textContent = 'Portail sans réponse.';
+            });
+    });
+
+    boutonOublier.addEventListener('click', function() {
+        fetch('/api/reseau?oublier=1', { cache: 'no-store' })
+            .then(function(r) { return r.json(); })
+            .then(function() {
+                champSsid.value = '';
+                champMdp.value = '';
+                aideReseau.textContent = 'Réseau oublié : la carte revient à son point'
+                    + ' d\'accès multi-sens, joignable sur http://192.168.4.1/.';
+            })
+            .catch(function() { aideReseau.textContent = 'Portail sans réponse.'; });
+    });
+
+    rafraichir();
+    lister();
+    lireReseau();
+    cadencer(parseFloat(champHz.value) || 2);
+})();
+</script>
+
+</body>
+</html>

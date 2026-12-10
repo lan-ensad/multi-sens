@@ -1,0 +1,130 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MicroPython : lister les cartes",
+      "type": "shell",
+      "command": "mpremote connect list",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : tester le SHT40 (2 Hz)",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/sht40.py :sht40.py + run firmware/test_sht40.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : tester la chaine W/m2 (2 Hz)",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/ads1115.py :ads1115.py + run firmware/test_ads1115.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : tester la carte microSD",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/carte_sd.py :carte_sd.py + run firmware/test_sd.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : essai sans ecriture (run)",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/sante.py firmware/reglages.py firmware/horloge.py firmware/acquisition.py firmware/journal.py firmware/gabarit.py firmware/web.py firmware/reseau.py firmware/routes.py firmware/portail.py firmware/sht40.py firmware/ads1115.py firmware/carte_sd.py firmware/index.html firmware/style.css : + run firmware/main.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : deployer le firmware",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/sante.py firmware/reglages.py firmware/horloge.py firmware/acquisition.py firmware/journal.py firmware/gabarit.py firmware/web.py firmware/reseau.py firmware/routes.py firmware/portail.py firmware/sht40.py firmware/ads1115.py firmware/carte_sd.py firmware/index.html firmware/style.css firmware/main.py :",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : deployer et redemarrer",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/sante.py firmware/reglages.py firmware/horloge.py firmware/acquisition.py firmware/journal.py firmware/gabarit.py firmware/web.py firmware/reseau.py firmware/routes.py firmware/portail.py firmware/sht40.py firmware/ads1115.py firmware/carte_sd.py firmware/index.html firmware/style.css firmware/main.py : + reset",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : deployer la page seule (html + css)",
+      "type": "shell",
+      "command": "mpremote connect auto fs cp firmware/index.html firmware/style.css :",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : REPL",
+      "type": "shell",
+      "command": "mpremote connect auto repl",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : lister les fichiers de la carte",
+      "type": "shell",
+      "command": "mpremote connect auto fs ls",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "MicroPython : effacer les fichiers de la carte",
+      "type": "shell",
+      "command": "mpremote connect auto exec \"import os; [os.remove('/' + nom) for nom in os.listdir('/') if nom.split('.')[-1] in ('py', 'html', 'css')]\" + fs ls",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    }
+  ]
+}
