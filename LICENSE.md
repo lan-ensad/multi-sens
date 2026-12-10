@@ -1,6 +1,6 @@
 # Licences
 
-Copyright © 2026 les contributeurs du projet multi-sens.
+Copyright © 2026 lan-ensad.
 
 Le dépôt réunit trois sortes de contenus, chacune sous sa propre licence. Les
 textes officiels complets sont dans [LICENSES/](LICENSES/).
